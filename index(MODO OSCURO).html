@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Essence - Más que café, es la esencia del corazón</title>
+    <meta name="description" content="Disfruta del mejor café artesanal, ambiente acogedor y atención excepcional en Sweet Essence. Visítanos y vive la experiencia." />
+    <meta name="keywords" content="café, cafetería, café artesanal, capuchino, latte, moka, café en tu ciudad" />
+    <meta name="author" content="Sweet Essence" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .bg-fallback {
+            background-color: #78350f;
+        }
+
+        .dark-mode {
+            background-color: #1f2937;
+            color: #f9fafb;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #374151 !important;
+        }
+
+        .dark-mode .bg-amber-50 {
+            background-color: #4b5563 !important;
+        }
+
+        .dark-mode .bg-amber-100 {
+            background-color: #6b7280 !important;
+        }
+
+        .dark-mode .bg-amber-900 {
+            background-color: #112051 !important;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #d1d5db !important;
+        }
+
+        .dark-mode .text-gray-700 {
+            color: #d1d5db !important;
+        }
+
+        .dark-mode .text-amber-900 {
+            color: #fbbf24 !important;
+        }
+
+        .dark-mode .text-amber-800 {
+            color: #af8f25 !important;
+        }
+
+        .dark-mode .border-gray-300 {
+            border-color: #6b7280 !important;
+        }
+
+        .dark-mode input,
+        .dark-mode textarea,
+        .dark-mode select {
+            background-color: #4b5563 !important;
+            color: #f9fafb !important;
+            border-color: #6b7280 !important;
+        }
+
+        .dark-mode input::placeholder,
+        .dark-mode textarea::placeholder {
+            color: #9ca3af !important;
+        }
+
+        .dark-mode .bg-amber-700 {
+            background-color: #d97706 !important;
+        }
+
+        .dark-mode .hover\:bg-amber-800:hover {
+            background-color: #b45309 !important;
+        }
+
+        .dark-toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .dark-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #fbbf24;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .login-modal {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <header class="bg-amber-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-coffee mr-2"></i>
+                    Sweet Essence
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <label class="dark-toggle mr-2">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="text-sm hidden md:block">Modo Oscuro</span>
+                    
+                    <button id="loginBtn" class="bg-amber-700 hover:bg-amber-800 px-4 py-2 rounded-lg transition-colors duration-300 flex items-center">
+                        <i class="fas fa-user mr-2"></i>Iniciar Sesión
+                    </button>
+                    
+                    <div id="userInfo" class="hidden items-center space-x-2">
+                        <img id="userPhoto" class="w-8 h-8 rounded-full hidden" src="" alt="Foto de usuario">
+                        <div class="w-8 h-8 bg-amber-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </div>
+                        <span id="userName" class="text-sm"></span>
+                        <button id="logoutBtn" class="text-sm hover:text-amber-200">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="md:hidden focus:outline-none" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+                        <span class="block w-6 h-0.5 bg-white mb-1 transition-transform"></span>
+                        <span class="block w-6 h-0.5 bg-white mb-1 transition-opacity"></span>
+                        <span class="block w-6 h-0.5 bg-white transition-transform"></span>
+                        <span class="sr-only">Menú</span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="hidden md:block mobile-menu mt-4" id="mainNav">
+                <ul class="md:flex space-y-4 md:space-y-0 md:space-x-8 py-4 md:py-0 justify-center"> 
+                    <li><a href="#inicio" class="hover:text-amber-200 transition-colors duration-300 py-2 block">Inicio</a></li>
+                    <li><a href="#menu" class="hover:text-amber-200 transition-colors duration-300 py-2 block">Menú</a></li>
+                    <li>
+                        <a 
+                            href="https://drive.google.com/file/d/1UHQy1FAta4X3VwSliGlQ5ilciWgPOeVV/view?usp=drive_link" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="hover:text-amber-200 transition-colors duration-300 py-2 block"
+                        >
+                            Carta Completa
+                        </a>
+                    </li>
+                    <li><a href="#nosotros" class="hover:text-amber-200 transition-colors duration-300 py-2 block">Nosotros</a></li>
+                    <li><a href="#galeria" class="hover:text-amber-200 transition-colors duration-300 py-2 block">Galería</a></li>
+                    <li><a href="#contacto" class="hover:text-amber-200 transition-colors duration-300 py-2 block">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4 login-modal">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto"> <!-- CAMBIO AQUÍ -->
+        <div class="p-8 relative">
+            <button id="closeLoginModal" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900 text-xl font-bold" aria-label="Cerrar modal">
+                &times;
+            </button>
+            
+            <h2 class="text-2xl font-bold mb-6 text-amber-900 dark:text-amber-100 text-center" id="modalTitle">Iniciar Sesión</h2>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="loginEmail" class="block text-gray-700 font-semibold mb-2">Email</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        name="email" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="tu@email.com"
+                    >
+                </div>
+                
+                <div>
+                    <label for="loginPassword" class="block text-gray-700 font-semibold mb-2">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        name="password" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="Tu contraseña"
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300"
+                >
+                    Iniciar Sesión
+                </button>
+            </form>
+            
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label for="registerName" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        name="name" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="Tu nombre completo"
+                    >
+                </div>
+                
+                <div>
+                    <label for="registerEmail" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        name="email" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="tu@email.com"
+                    >
+                </div>
+                
+                <div>
+                    <label for="registerPassword" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        name="password" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="Mínimo 6 caracteres"
+                    >
+                </div>
+                
+                <div>
+                    <label for="registerConfirmPassword" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Confirmar Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="registerConfirmPassword" 
+                        name="confirmPassword" 
+                        required 
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        placeholder="Repite tu contraseña"
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300"
+                >
+                    Crear Cuenta
+                </button>
+            </form>
+            
+            <!-- Enlaces para cambiar entre login y registro -->
+            <div class="mt-6 text-center">
+                <p id="toggleText" class="text-gray-600 dark:text-gray-400">
+                    ¿No tienes cuenta? 
+                    <span id="toggleForm" class="form-toggle font-semibold">Regístrate aquí</span>
+                </p>
+            </div>
+            
+            <!-- Separador -->
+            <div class="my-6 flex items-center">
+                <div class="flex-1 border-t border-gray-300 dark:border-gray-600"></div>
+                <span class="px-3 text-gray-500 dark:text-gray-400">o</span>
+                <div class="flex-1 border-t border-gray-300 dark:border-gray-600"></div>
+            </div>
+            
+            <!-- Login con redes sociales -->
+            <div class="space-y-3">
+                <button 
+                    id="googleLogin" 
+                    class="w-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold py-2 px-6 rounded-lg transition-colors duration-300 social-login-btn flex items-center justify-center"
+                >
+                    <i class="fab fa-google text-red-500 mr-3"></i>
+                    Continuar con Google
+                </button>
+                
+                <button 
+                    id="facebookLogin" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-300 social-login-btn flex items-center justify-center"
+                >
+                    <i class="fab fa-facebook-f mr-3"></i>
+                    Continuar con Facebook
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    </header>
+
+    <!-- Resto de tu contenido se mantiene igual -->
+    <section id="inicio" class="relative">
+        <div class="bg-fallback w-full h-screen flex items-center justify-center">
+            <img 
+                src="imagen/banner-sweet-essence.png" 
+                alt="Taza de café artesanal en Sweet Essence"
+                class="w-full h-screen object-cover object-[50%_20%]"
+                onerror="this.style.display='none'"
+            />
+        </div>
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h1 class="text-4xl md:text-7xl font-bold mb-4">Sweet Essence</h1>
+                <p class="text-xl md:text-3xl mb-8">Más que café, es la esencia del corazón</p>
+                <a href="#menu" class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-3 rounded-lg transition-colors duration-300 inline-block">
+                    Ver Menú
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-16 bg-amber-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nuestros Especiales</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <img 
+                        src="imagen/cappuchino.jpg" 
+                        alt="Taza de café capuchino con arte latte perfecto y vapor ascendente"
+                        class="w-full h-48 object-cover object-[30%_30%] transform hover:scale-105 transition-transform duration-300"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Capuchino Clásico</h3>
+                        <p class="text-gray-600 mb-4">Espresso perfecto con leche vaporizada y una suave capa de espuma.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-800 font-bold">S/10.50</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 ordenar-btn dark:bg-amber-600 dark:hover:bg-amber-700">
+                                Ordenar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <img 
+                        src="imagen/moka.webp" 
+                        alt="Café moka con chocolate y crema batida decorada con virutas de chocolate"
+                        class="w-full h-48 object-cover object-[30%_40%] transform hover:scale-105 transition-transform duration-300"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Moka Chocolate</h3>
+                        <p class="text-gray-600 mb-4">Deliciosa combinación de espresso, chocolate y leche vaporizada.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-800 font-bold">S/15.50</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 ordenar-btn dark:bg-amber-600 dark:hover:bg-amber-700">
+                                Ordenar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <img 
+                        src="imagen/latte.png" 
+                        alt="Café latte servido en taza transparente mostrando capas perfectas de espresso y leche"
+                        class="w-full h-48 object-cover object-[30%_30%] transform hover:scale-105 transition-transform duration-300"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Latte Artístico</h3>
+                        <p class="text-gray-600 mb-4">Espresso suave con leche vaporizada y arte latte personalizado.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-800 font-bold">S/19.90</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 ordenar-btn dark:bg-amber-600 dark:hover:bg-amber-700">
+                                Ordenar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resto de las secciones se mantienen igual -->
+    <section id="pedido" class="py-16 bg-amber-100">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 text-amber-900">¡Personaliza tu Pedido! ☕✨</h2>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+          
+          <div class="bg-white rounded-lg shadow-lg p-8">
+            <h3 class="text-xl font-semibold mb-6 text-amber-800">Detalles de tu Pedido</h3>
+            <form id="pedidoForm" class="space-y-6">
+             
+              <div>
+                <label for="nombrePedido" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-user-circle mr-2 text-amber-500"></i> Tu Nombre
+                </label>
+                <input 
+                  type="text" 
+                  id="nombrePedido" 
+                  name="nombre" 
+                  placeholder="Escribe tu nombre" 
+                  required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div>
+                <label for="emailPedido" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-envelope-open-text mr-2 text-amber-500"></i> Email
+                </label>
+                <input 
+                  type="email" 
+                  id="emailPedido" 
+                  name="email" 
+                  placeholder="tu@email.com" 
+                  required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div>
+                <label for="telefono" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-mobile-alt mr-2 text-amber-500"></i> Teléfono
+                </label>
+                <input 
+                  type="tel" 
+                  id="telefono" 
+                  name="telefono" 
+                  placeholder="+123 456 7890" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-utensils mr-2 text-amber-500"></i> Elige tus productos 🍰
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="checkbox" name="productos" value="Capuchino" class="mr-2 accent-amber-500">
+                    Capuchino ☕
+                  </label>
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="checkbox" name="productos" value="Moka" class="mr-2 accent-amber-500">
+                    Moka 🍫
+                  </label>
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="checkbox" name="productos" value="Latte" class="mr-2 accent-amber-500">
+                    Latte 🎨
+                  </label>
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="checkbox" name="productos" value="Tarta" class="mr-2 accent-amber-500">
+                    Tarta 🍰
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-mug-hot mr-2 text-amber-500"></i> Tamaño
+                </label>
+                <div class="flex space-x-4">
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="radio" name="tamano" value="Pequeño" class="mr-2 accent-amber-500" required>
+                    Pequeño 🥤
+                  </label>
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="radio" name="tamano" value="Mediano" class="mr-2 accent-amber-500">
+                    Mediano 🍵
+                  </label>
+                  <label class="flex items-center bg-amber-50 p-2 rounded-lg">
+                    <input type="radio" name="tamano" value="Grande" class="mr-2 accent-amber-500">
+                    Grande 🥛
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="temperatura" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-thermometer-half mr-2 text-amber-500"></i> Temperatura
+                </label>
+                <select 
+                  id="temperatura" 
+                  name="temperatura" 
+                  required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+                  <option value="" disabled selected>Selecciona</option>
+                  <option value="Caliente">Caliente ☕</option>
+                  <option value="Frío">Frío 🧊</option>
+                </select>
+              </div>
+
+              <div>
+                    <label for="fechaEntrega" class="block text-gray-700 font-semibold mb-2">
+                        <i class="fas fa-calendar-alt mr-2 text-amber-500"></i> Fecha de Entrega
+                    </label>
+                    <input 
+                        type="datetime-local" 
+                        id="fechaEntrega" 
+                        name="fechaEntrega" 
+                        class="bg-white w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        min=""
+                    />
+             </div>
+
+              <div>
+                <label for="cantidad" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-hashtag mr-2 text-amber-500"></i> Cantidad: <span id="cantidadValue">1</span>
+                </label>
+                <input 
+                  type="range" 
+                  id="cantidad" 
+                  name="cantidad" 
+                  min="1" 
+                  max="10" 
+                  value="1" 
+                  class="w-full accent-amber-500"
+                />
+              </div>
+
+              <div>
+                <label for="comentarios" class="block text-gray-700 font-semibold mb-2">
+                  <i class="fas fa-sticky-note mr-2 text-amber-500"></i> Comentarios
+                </label>
+                <textarea 
+                  id="comentarios" 
+                  name="comentarios" 
+                  placeholder="Ej: Sin azúcar..." 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 h-24"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition"
+              >
+                <i class="fas fa-paper-plane mr-2"></i> Enviar Pedido 🚀
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-8">
+            <h3 class="text-xl font-semibold mb-6 text-amber-800">Resumen de tu Pedido</h3>
+            <div id="resumenPedido" class="text-gray-700 dark:text-gray-300">
+                <p>¡Completa el formulario para ver tu resumen aquí! ☕</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img 
+                        src="imagen/coffee.png" 
+                        alt="Personas disfrutando un cafe en ambiente moderno"
+                        class="rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300"
+                    />
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-amber-900">Nuestra Historia</h2>
+                    <p class="text-gray-700 mb-4">
+                        Desde el 2020, Sweet Essence ha sido mucho más que una cafetería: es un rincón donde 
+                        el aroma del café se mezcla con la calidez del corazón. Nuestra pasión por seleccionar 
+                        granos de la más alta calidad y brindar una atención cercana nos ha convertido en el lugar 
+                        preferido para compartir momentos especiales en la comunidad.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        Trabajamos directamente con productores locales para asegurar la frescura y calidad 
+                        de cada taza que servimos. Cada grano es tostado artesanalmente para resaltar 
+                        sus características únicas y ese aroma indescriptible que no solo llena una taza,
+                        sino que llena el corazón.
+                    </p>
+                    <button id="toggleInfoBtn" class="bg-amber-700 text-white px-6 py-3 rounded-lg hover:bg-amber-800 transition-colors duration-300 dark:bg-amber-600 dark:hover:bg-amber-700">
+                        Conoce más
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nuestro Ambiente</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img 
+                    src="imagen/cafeteriamoderm.png" 
+                    alt="Interior de cafetería con decoración moderna y recepcion con variedad de pasteles recién horneados"
+                    class="rounded-lg object-cover h-48 w-full transform hover:scale-105 transition-transform duration-300"
+                />
+                <img 
+                    src="imagen/Cafeteriamoderna.png" 
+                    alt="Asientos comodos y suaves para que los clientes disfruten de un rato agradable"
+                    class="rounded-lg object-cover h-48 w-full transform hover:scale-105 transition-transform duration-300"
+                />
+                <img 
+                    src="imagen/Cafeteriamud.png" 
+                    alt="Barra de café con máquinas profesionales"
+                    class="rounded-lg object-cover h-48 w-full transform hover:scale-105 transition-transform duration-300"
+                />
+                <img 
+                    src="imagen/Frentecafeteria.png" 
+                    alt="Fronter del local"
+                    class="rounded-lg object-cover h-48 w-full object-[50%_30%] transform hover:scale-105 transition-transform duration-300"
+                />
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-amber-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Testimonios</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <p class="text-gray-700 mb-4">"El mejor café de la ciudad, ambiente acogedor y excelente atención."</p>
+          <h3 class="font-semibold">- Andrea Rodriguez</h3>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <p class="text-gray-700 mb-4">"Me encanta su variedad de cafés y la calidad siempre es impecable."</p>
+          <h3 class="font-semibold">- Juan Vasquez</h3>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <p class="text-gray-700 mb-4">"Un lugar perfecto para trabajar o relajarse con una buena taza."</p>
+          <h3 class="font-semibold">- Camila Fernandez</h3>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <section id="contacto" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-amber-900">Visítanos</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Horario</h3>
+                    <p class="text-gray-700 mb-2">Lunes a Viernes: 7:00 AM - 10:00 PM</p>
+                    <p class="text-gray-700 mb-2">Sábados: 8:00 AM - 10:00 PM</p>
+                    <p class="text-gray-700 mb-6">Domingos: 8:00 AM - 8:00 PM</p>
+                    
+                    <h3 class="text-xl font-semibold mb-4">Dirección</h3>
+                    <p class="text-gray-700 mb-2">Av. Juan Pablo II #13025</p>
+                    <p class="text-gray-700 mb-6">Ciudad, Trujillo</p>
+                    
+                    <h3 class="text-xl font-semibold mb-4">Teléfono</h3>
+                    <p class="text-gray-700 mb-6">(01) 234-5678</p>
+
+                    <h3 class="text-xl font-semibold mb-4">Whatsapp</h3>
+                    <p class="text-gray-700">+51 987 654 321</p>
+
+                    <a class="btn" href="https://wa.me/51987654321" target="_blank" rel="noopener">Chatea por WhatsApp</a>
+                </div>
+
+                <div class="mt-8">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3949.696432332941!2d-79.0426859259625!3d-8.132355681413399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMDcnNTYuNSJTIDc5wrAwMicyNC40Ilc!5e0!3m2!1ses-419!2spe!4v1758305799821!5m2!1ses-419!2spe" 
+                        class="w-full h-64 md:h-96"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Envíanos un mensaje</h3>
+                    <form class="space-y-4">
+                         <div>
+                            <label for="nombre" class="block text-gray-700 mb-2">Nombre</label>
+                            <input 
+                                type="text" 
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Tu nombre" 
+                                required
+                                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-amber-700"
+                                aria-required="true"
+                            />
+                            <p class="text-red-600 text-sm mt-1 hidden" id="nombreError">Por favor ingresa tu nombre.</p>
+                            </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input 
+                            type="email" 
+                            id="email"
+                            name="email"
+                            placeholder="tu@email.com" 
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-amber-700"
+                            aria-required="true"
+                        />
+                        <p class="text-red-600 text-sm mt-1 hidden" id="emailError">Por favor ingresa un email válido.</p>
+                        </div>
+                         <div>
+                            <label for="mensaje" class="block text-gray-700 mb-2">Mensaje</label>
+                            <textarea 
+                                id="mensaje"
+                                name="mensaje"
+                                placeholder="Tu mensaje" 
+                                required
+                                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-amber-700 h-32"
+                                aria-required="true"
+                            ></textarea>
+                            <p class="text-red-600 text-sm mt-1 hidden" id="mensajeError">Por favor ingresa un mensaje.</p>
+                        </div>
+                         <button 
+                        type="submit"
+                        class="bg-amber-700 text-white px-6 py-3 rounded-lg hover:bg-amber-800 transition-colors duration-300 w-full"
+                        >
+                        Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-amber-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Sweet Essence</h3>
+                    <p>Donde cada taza cuenta una historia y cada cliente se convierte en familia.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="hover:text-amber-200">Inicio</a></li>
+                        <li><a href="#menu" class="hover:text-amber-200">Menú</a></li>
+                        <li><a href="#nosotros" class="hover:text-amber-200">Nosotros</a></li>
+                        <li><a href="#contacto" class="hover:text-amber-200">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Síguenos</h3>
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="#" class="hover:text-amber-200 transition-colors duration-300" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="hover:text-amber-200 transition-colors duration-300" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="hover:text-amber-200 transition-colors duration-300" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-amber-700 mt-8 pt-8 text-center">
+                <p>© 2024 Sweet Essence. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/51987654321" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts Mejorados -->
+    <script>
+// ===== SISTEMA DE LOGIN/REGISTRO =====
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const toggleForm = document.getElementById('toggleForm');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const toggleText = document.getElementById('toggleText');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userPhoto = document.getElementById('userPhoto');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        let isLoginForm = true;
+
+        // Abrir modal de login
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Cerrar modal
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Cerrar modal al hacer clic fuera
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Cambiar entre login y registro
+        toggleForm.addEventListener('click', () => {
+            isLoginForm = !isLoginForm;
+            
+            if (isLoginForm) {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                modalTitle.textContent = 'Iniciar Sesión';
+                toggleText.innerHTML = '¿No tienes cuenta? <span id="toggleForm" class="form-toggle font-semibold">Regístrate aquí</span>';
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                modalTitle.textContent = 'Crear Cuenta';
+                toggleText.innerHTML = '¿Ya tienes cuenta? <span id="toggleForm" class="form-toggle font-semibold">Inicia sesión aquí</span>';
+            }
+            
+            // Re-asignar el evento después de cambiar el HTML
+            document.getElementById('toggleForm').addEventListener('click', arguments.callee);
+        });
+
+        // Login con email y contraseña
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulación de login exitoso
+            simulateLogin(email);
+        });
+
+        // Registro con email y contraseña
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('La contraseña debe tener al menos 6 caracteres');
+                return;
+            }
+            
+            // Simulación de registro exitoso
+            simulateRegister(name, email);
+        });
+
+        // Login con Google (simulado)
+        document.getElementById('googleLogin').addEventListener('click', () => {
+            simulateSocialLogin('Google');
+        });
+
+        // Login con Facebook (simulado)
+        document.getElementById('facebookLogin').addEventListener('click', () => {
+            simulateSocialLogin('Facebook');
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            
+            loginBtn.classList.remove('hidden');
+            userInfo.classList.add('hidden');
+            
+            alert('Has cerrado sesión correctamente');
+        });
+
+        // Funciones de simulación
+        function simulateLogin(email) {
+            // En una aplicación real, aquí harías una petición a tu backend
+            setTimeout(() => {
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', email.split('@')[0]);
+                
+                updateUserInterface();
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                
+                alert(`¡Bienvenido de nuevo, ${email.split('@')[0]}!`);
+            }, 1000);
+        }
+
+        function simulateRegister(name, email) {
+            // En una aplicación real, aquí harías una petición a tu backend
+            setTimeout(() => {
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', name);
+                
+                updateUserInterface();
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                
+                alert(`¡Cuenta creada exitosamente! Bienvenido, ${name}`);
+            }, 1000);
+        }
+
+        function simulateSocialLogin(provider) {
+            // En una aplicación real, integrarías con APIs de Google/Facebook
+            setTimeout(() => {
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', `usuario@${provider.toLowerCase()}.com`);
+                localStorage.setItem('userName', `Usuario ${provider}`);
+                
+                updateUserInterface();
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                
+                alert(`¡Bienvenido con ${provider}!`);
+            }, 1000);
+        }
+
+        function updateUserInterface() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            
+            if (isLoggedIn) {
+                const name = localStorage.getItem('userName') || 'Usuario';
+                const email = localStorage.getItem('userEmail') || '';
+                
+                userName.textContent = name;
+                loginBtn.classList.add('hidden');
+                userInfo.classList.remove('hidden');
+            } else {
+                loginBtn.classList.remove('hidden');
+                userInfo.classList.add('hidden');
+            }
+        }
+
+        // Verificar estado de login al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserInterface();
+            // ... el resto de tu código de inicialización ...
+        });
+
+// ===== MODO OSCURO =====
+const darkModeToggle = document.getElementById('darkModeToggle');
+const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function checkSystemDarkMode() {
+    if (darkModeMediaQuery.matches && !localStorage.getItem('darkMode')) {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.checked = true;
+    }
+}
+
+function loadDarkModePreference() {
+    const darkModeEnabled = localStorage.getItem('darkMode') === 'true';
+    if (darkModeEnabled) {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.checked = true;
+    } else {
+        document.body.classList.remove('dark-mode');
+        darkModeToggle.checked = false;
+    }
+}
+
+darkModeToggle.addEventListener('change', function() {
+    if (this.checked) {
+        document.body.classList.add('dark-mode');
+        localStorage.setItem('darkMode', 'true');
+    } else {
+        document.body.classList.remove('dark-mode');
+        localStorage.setItem('darkMode', 'false');
+    }
+});
+
+// ===== MENÚ RESPONSIVE =====
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', function() {
+    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+    
+    mainNav.classList.toggle('hidden');
+    this.setAttribute('aria-expanded', !isExpanded);
+    
+    const spans = this.querySelectorAll('span');
+    if (!isExpanded) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+    } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+    }
+});
+
+// Cerrar menú al hacer clic en enlace (móviles)
+document.querySelectorAll('#mainNav a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+            mainNav.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            const spans = menuToggle.querySelectorAll('span');
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+    });
+});
+
+// ===== SISTEMA DE PEDIDOS =====
+let currentOrderDetails = null;
+
+// Modal de pedido rápido
+const quickOrderModalHTML = `
+<div id="quickOrderModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative">
+        <button id="closeQuickModal" class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold" aria-label="Cerrar modal">&times;</button>
+        <h2 class="text-2xl font-bold mb-4 text-amber-900 ">Realizar Pedido Rápido</h2>
+        <form id="quickOrderForm" class="space-y-4">
+            <div class="bg-amber-50 p-4 rounded-lg">
+                <label class="block font-semibold mb-2 text-gray-700 ">Producto seleccionado:</label>
+                <p id="selectedProductInfo" class="text-amber-700 font-semibold text-lg"></p>
+            </div>
+            <div>
+                <label for="quickName" class="block font-semibold mb-1 text-gray-700">Nombre *</label>
+                <input type="text" id="quickName" name="name" required 
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                       placeholder="Tu nombre completo">
+            </div>
+            <div>
+                <label for="quickPhone" class="block font-semibold mb-1 text-gray-700">Teléfono *</label>
+                <input type="tel" id="quickPhone" name="phone" required 
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                       placeholder="+51 987 654 321">
+            </div>
+            <div>
+                <label for="quickQuantity" class="block font-semibold mb-1 text-gray-700">Cantidad *</label>
+                <input type="number" id="quickQuantity" name="quantity" min="1" value="1" required 
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+                <label class="block font-semibold mb-1 text-gray-700">Notas adicionales</label>
+                <textarea name="notes" 
+                          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 h-20"
+                          placeholder="Ej: Sin azúcar, para llevar, extra caliente..."></textarea>
+            </div>
+            <button type="submit" 
+                    class="w-full bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg transition-colors duration-300 font-semibold">
+                <i class="fas fa-check mr-2"></i> Confirmar Pedido
+            </button>
+        </form>
+    </div>
+</div>
+`;
+
+// Modal de confirmación
+const confirmationModalHTML = `
+<div id="orderConfirmation" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-8 text-center">
+        <div class="text-green-500 text-6xl mb-4">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="text-2xl font-bold mb-4 text-amber-900 dark:text-amber-100">¡Pedido Realizado!</h2>
+        <p class="text-gray-700 dark:text-gray-300 mb-6" id="confirmationMessage">Tu pedido ha sido procesado exitosamente.</p>
+        <div class="flex space-x-4">
+            <button id="closeConfirmation" class="flex-1 bg-amber-600 text-white px-6 py-3 rounded-lg hover:bg-amber-700 transition-colors duration-300 font-semibold">
+                Cerrar
+            </button>
+            <button id="whatsappConfirmation" class="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors duration-300 font-semibold">
+                <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+`;
+
+// Insertar modales en el DOM
+document.body.insertAdjacentHTML('beforeend', quickOrderModalHTML);
+document.body.insertAdjacentHTML('beforeend', confirmationModalHTML);
+
+// Funcionalidad del modal de pedido rápido
+document.querySelectorAll('button').forEach(btn => {
+    if(btn.textContent.trim() === 'Ordenar') {
+        btn.addEventListener('click', function(e) {
+            // Obtener información del producto
+            const card = this.closest('.bg-white');
+            const productName = card.querySelector('h3').textContent;
+            const productPrice = card.querySelector('.text-amber-800').textContent;
+            
+            // Actualizar información en el modal
+            document.getElementById('selectedProductInfo').textContent = `${productName} - ${productPrice}`;
+            
+            // Mostrar modal
+            document.getElementById('quickOrderModal').classList.remove('hidden');
+            
+            // Guardar detalles del producto
+            currentOrderDetails = {
+                product: productName,
+                price: productPrice,
+                type: 'quick'
+            };
+        });
+    }
+});
+
+// Cerrar modal rápido
+document.getElementById('closeQuickModal').addEventListener('click', function() {
+    document.getElementById('quickOrderModal').classList.add('hidden');
+});
+
+// Cerrar modal al hacer clic fuera
+document.getElementById('quickOrderModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.classList.add('hidden');
+    }
+});
+
+// Enviar pedido rápido
+document.getElementById('quickOrderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const productInfo = document.getElementById('selectedProductInfo').textContent;
+    const name = this.name.value;
+    const phone = this.phone.value;
+    const quantity = this.quantity.value;
+    const notes = this.notes.value || 'Sin notas adicionales';
+    
+    // Crear mensaje de confirmación
+    const confirmationMessage = `
+        <div class="space-y-2 text-left">
+            <p><strong>Producto:</strong> ${productInfo}</p>
+            <p><strong>Cantidad:</strong> ${quantity}</p>
+            <p><strong>Nombre:</strong> ${name}</p>
+            <p><strong>Teléfono:</strong> ${phone}</p>
+            <p><strong>Notas:</strong> ${notes}</p>
+            <p class="mt-4 text-green-600 font-semibold">¡Tu pedido está siendo procesado!</p>
+        </div>
+    `;
+    
+    // Guardar detalles para WhatsApp
+    currentOrderDetails = {
+        message: `Producto: ${productInfo}%0ACantidad: ${quantity}%0ANombre: ${name}%0ATeléfono: ${phone}%0ANotas: ${notes}`,
+        type: 'quick'
+    };
+    
+    // Mostrar confirmación
+    document.getElementById('confirmationMessage').innerHTML = confirmationMessage;
+    document.getElementById('quickOrderModal').classList.add('hidden');
+    document.getElementById('orderConfirmation').classList.remove('hidden');
+    
+    // Resetear formulario
+    this.reset();
+});
+
+// ===== FORMULARIO DE PEDIDO COMPLETO =====
+const pedidoForm = document.getElementById('pedidoForm');
+const cantidadSlider = document.getElementById('cantidad');
+const cantidadValue = document.getElementById('cantidadValue');
+const resumenPedido = document.getElementById('resumenPedido');
+
+// Actualizar valor del slider de cantidad
+if (cantidadSlider && cantidadValue) {
+    cantidadSlider.addEventListener('input', () => {
+        cantidadValue.textContent = cantidadSlider.value;
+        if (pedidoForm) {
+            pedidoForm.dispatchEvent(new Event('input'));
+        }
+    });
+}
+
+// Actualizar resumen en tiempo real
+if (pedidoForm && resumenPedido) {
+    pedidoForm.addEventListener('input', () => {
+        const nombre = pedidoForm.nombre.value.trim();
+        const productos = Array.from(pedidoForm.productos).filter(cb => cb.checked).map(cb => cb.value);
+        const tamano = pedidoForm.tamano.value;
+        const temperatura = pedidoForm.temperatura.value;
+        const fechaEntrega = pedidoForm.fechaEntrega.value; 
+        const cantidad = cantidadSlider ? cantidadSlider.value : '1';
+        const comentarios = pedidoForm.comentarios.value.trim();
+        
+        if (productos.length > 0) {
+            let resumenHTML = `
+                <div class="bg-amber-50 p-4 rounded-lg">
+                    <h4 class="font-bold text-amber-800 mb-2 text-lg">Resumen de tu pedido:</h4>
+                    <div class="space-y-2 text-gray-700">
+                        <p><strong >Nombre:</strong> ${nombre || 'No especificado'}</p>
+                        <p><strong >Productos:</strong> ${productos.join(', ')}</p>
+                        <p><strong >Tamaño:</strong> ${tamano || 'No seleccionado'}</p>
+                        <p><strong >Temperatura:</strong> ${temperatura || 'No seleccionada'}</p>
+                        <p><strong >Cantidad:</strong> ${cantidad}</p>
+            `;
+
+            if (fechaEntrega) {
+                resumenHTML += `<p><strong>Fecha de Entrega:</strong> ${new Date(fechaEntrega).toLocaleString()}</p>`;
+            }
+            
+            if (comentarios) {
+                resumenHTML += `<p><strong >Notas:</strong> ${comentarios}</p>`;
+            }
+            
+            resumenHTML += `</div></div>`;
+            resumenPedido.innerHTML = resumenHTML;
+        } else {
+            resumenPedido.innerHTML = '<p class="text-gray-500 italic text-center py-8">¡Completa el formulario para ver tu resumen aquí! ☕</p>';
+        }
+    });
+    
+    // Envío del formulario de pedido completo
+    pedidoForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = this.nombre.value.trim();
+        const email = this.email.value.trim();
+        const telefono = this.telefono.value.trim();
+        const productos = Array.from(this.productos).filter(cb => cb.checked).map(cb => cb.value);
+        const tamano = this.tamano.value;
+        const temperatura = this.temperatura.value;
+        const fechaEntrega = this.fechaEntrega.value;
+        const cantidad = cantidadSlider ? cantidadSlider.value : '1';
+        const comentarios = this.comentarios.value.trim();
+        
+        if (!nombre || !email || productos.length === 0 || !tamano || !temperatura) {
+            alert('Por favor completa todos los campos obligatorios.');
+            return;
+        }
+        
+        // Crear mensaje de confirmación
+        let confirmationHTML = `
+            <div class="space-y-2 text-left text-gray-700 dark:text-gray-300">
+                <p><strong>Nombre:</strong> ${nombre}</p>
+                <p><strong>Email:</strong> ${email}</p>
+        `;
+        if (telefono) confirmationHTML += `<p><strong>Teléfono:</strong> ${telefono}</p>`;
+        confirmationHTML += `
+                <p><strong>Productos:</strong> ${productos.join(', ')}</p>
+                <p><strong>Tamaño:</strong> ${tamano}</p>
+                <p><strong>Temperatura:</strong> ${temperatura}</p>
+                <p><strong>Cantidad:</strong> ${cantidad}</p>
+        `;
+        if (comentarios) confirmationHTML += `<p><strong>Notas:</strong> ${comentarios}</p>`;
+        confirmationHTML += `<p class="mt-4 text-green-600 font-semibold">¡Tu pedido está siendo procesado!</p></div>`;
+        
+        // Guardar detalles para WhatsApp
+        let whatsappMessage = `¡Hola! Quiero hacer un pedido:%0A%0A`;
+        whatsappMessage += `Nombre: ${nombre}%0A`;
+        whatsappMessage += `Email: ${email}%0A`;
+        if (telefono) whatsappMessage += `Teléfono: ${telefono}%0A`;
+        whatsappMessage += `Productos: ${productos.join(', ')}%0A`;
+        whatsappMessage += `Tamaño: ${tamano}%0A`;
+        whatsappMessage += `Temperatura: ${temperatura}%0A`;
+        whatsappMessage += `Cantidad: ${cantidad}%0A`;
+        if (fechaEntrega) whatsappMessage += `Fecha de Entrega: ${new Date(fechaEntrega).toLocaleString()}%0A`;
+        if (comentarios) whatsappMessage += `Notas: ${comentarios}%0A`;
+        
+        currentOrderDetails = {
+            message: whatsappMessage,
+            type: 'full'
+        };
+        
+        // Mostrar confirmación
+        document.getElementById('confirmationMessage').innerHTML = confirmationHTML;
+        document.getElementById('orderConfirmation').classList.remove('hidden');
+        
+        // Resetear formulario
+        this.reset();
+        const fechaEntregaInput = document.getElementById('fechaEntrega');
+        if (fechaEntregaInput) {
+            const now = new Date();
+            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            fechaEntregaInput.min = localDateTime;
+        }
+        if (cantidadSlider) {
+            cantidadSlider.value = '1';
+            cantidadValue.textContent = '1';
+        }
+        resumenPedido.innerHTML = '<p class="text-gray-500 dark:text-gray-400 italic text-center py-8">¡Completa el formulario para ver tu resumen aquí! ☕</p>';
+    });
+}
+
+// ===== CONFIRMACIÓN DE PEDIDOS =====
+// Cerrar confirmación
+document.getElementById('closeConfirmation').addEventListener('click', function() {
+    document.getElementById('orderConfirmation').classList.add('hidden');
+});
+
+// WhatsApp desde confirmación
+document.getElementById('whatsappConfirmation').addEventListener('click', function() {
+    if (currentOrderDetails && currentOrderDetails.message) {
+        const whatsappNumber = '51987654321'; // Reemplaza con tu número
+        window.open(`https://wa.me/${whatsappNumber}?text=${currentOrderDetails.message}`, '_blank');
+    }
+    document.getElementById('orderConfirmation').classList.add('hidden');
+});
+
+// ===== BOTÓN "CONOCE MÁS" =====
+const toggleInfoBtn = document.getElementById('toggleInfoBtn');
+if (toggleInfoBtn) {
+    toggleInfoBtn.addEventListener('click', function() {
+        const additionalInfo = `
+            <div class="mt-6 p-4 bg-amber-50 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3 text-amber-800">Nuestros Valores</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li><strong>Sostenibilidad:</strong> Trabajamos con proveedores locales y utilizamos empaques biodegradables.</li>
+                    <li><strong>Calidad:</strong> Cada grano es seleccionado manualmente para garantizar la mejor experiencia.</li>
+                    <li><strong>Comunidad:</strong> Organizamos eventos culturales y apoyamos a artistas locales.</li>
+                    <li><strong>Innovación:</strong> Constantemente creamos nuevas recetas y técnicas de preparación.</li>
+                </ul>
+                <div class="mt-4 flex space-x-4">
+                    <span class="bg-amber-200 text-amber-800 px-3 py-1 rounded-full text-sm">Barista Certificado</span>
+                    <span class="bg-amber-200 text-amber-800 px-3 py-1 rounded-full text-sm">Granos Orgánicos</span>
+                    <span class="bg-amber-200 text-amber-800 px-3 py-1 rounded-full text-sm">Comercio Justo</span>
+                </div>
+            </div>
+        `;
+        
+        const existingAdditionalInfo = this.parentNode.querySelector('.additional-info');
+        if (existingAdditionalInfo) {
+            existingAdditionalInfo.remove();
+            this.textContent = 'Conoce más';
+        } else {
+            this.insertAdjacentHTML('afterend', additionalInfo);
+            this.parentNode.querySelector('.mt-6').classList.add('additional-info');
+            this.textContent = 'Mostrar menos';
+        }
+    });
+}
+
+// ===== BOTÓN WHATSAPP FLOTANTE =====
+if (!document.querySelector('.whatsapp-float')) {
+    const whatsappFloat = document.createElement('a');
+    whatsappFloat.href = 'https://wa.me/51987654321';
+    whatsappFloat.target = '_blank';
+    whatsappFloat.rel = 'noopener';
+    whatsappFloat.className = 'whatsapp-float';
+    whatsappFloat.innerHTML = '<i class="fab fa-whatsapp"></i>';
+    whatsappFloat.setAttribute('aria-label', 'Contactar por WhatsApp');
+    document.body.appendChild(whatsappFloat);
+}
+
+// ===== VALIDACIÓN FORMULARIO CONTACTO =====
+const contactForm = document.querySelector('#contacto form');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = this.nombre.value.trim();
+        const email = this.email.value.trim();
+        const mensaje = this.mensaje.value.trim();
+        let valid = true;
+        
+        // Validación de nombre
+        if (nombre === '') {
+            document.getElementById('nombreError').classList.remove('hidden');
+            this.nombre.focus();
+            valid = false;
+        } else {
+            document.getElementById('nombreError').classList.add('hidden');
+        }
+        
+        // Validación de email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '' || !emailRegex.test(email)) {
+            document.getElementById('emailError').classList.remove('hidden');
+            if (valid) this.email.focus();
+            valid = false;
+        } else {
+            document.getElementById('emailError').classList.add('hidden');
+        }
+        
+        // Validación de mensaje
+        if (mensaje === '') {
+            document.getElementById('mensajeError').classList.remove('hidden');
+            if (valid) this.mensaje.focus();
+            valid = false;
+        } else {
+            document.getElementById('mensajeError').classList.add('hidden');
+        }
+        
+        if (!valid) return;
+        
+        // Simulación de envío
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Enviando...';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            alert(`Gracias por tu mensaje, ${nombre}. Te responderemos pronto.`);
+            this.reset();
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }, 1500);
+    });
+}
+
+// ===== INICIALIZACIÓN =====
+document.addEventListener('DOMContentLoaded', function() {
+    loadDarkModePreference();
+    checkSystemDarkMode();
+    
+    // Agregar animación a los botones de ordenar
+    document.querySelectorAll('button').forEach(btn => {
+        if(btn.textContent.trim() === 'Ordenar') {
+            btn.classList.add('transition-all', 'duration-300', 'transform', 'hover:scale-105');
+        }
+    });
+    
+    console.log('Sweet Essence - Sistema completo cargado ✅');
+});
+
+// ===== RESPONSIVE ADAPTATIONS =====
+function handleResize() {
+    if (window.innerWidth >= 768) {
+        mainNav.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+    } else {
+        mainNav.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+}
+
+window.addEventListener('resize', handleResize);
+handleResize();
+    </script>
+</body>
+</html>
